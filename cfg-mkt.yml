@@ -243,4 +243,7 @@ configs:
 - { name: "KEYCLOAK_OIDC_ERROR_REDIRECT_URL", type: "s", required: false, sample: "", default: "https://pam-bla-stg-mkt.bangkoklife.com/api/auth/keycloak/error" }
 - { name: "KEYCLOAK_OIDC_POST_LOGIN_REDIRECT_URL", type: "s", required: false, sample: "", default: "https://pam-bla-stg-surveys.bangkoklife.com/surveys" }
 - { name: "PAM_ENABLE_ADMIN_BUSINESS_UNIT_ALIASES", type: "b", required: false, sample: false, default: false }
+- { name: "PAM_ENABLE_AI_FALLBACK_REPLY", type: "b", required: false, sample: false, default: false }
+- { name: "PAM_ENABLE_AI_FALLBACK_REPLY_AUTO", type: "b", required: false, sample: false, default: false }
+- { name: "PAM_CHATCENTER_FALLBACK_REPLY_ALLOW_PRIVATE_NETWORKS", type: "b", required: false, sample: false, default: false }
 
