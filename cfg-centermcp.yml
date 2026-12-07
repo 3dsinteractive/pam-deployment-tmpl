@@ -54,3 +54,6 @@ configs:
 - { name: "TICKETS_JWT_SECRET", alias: "TICKETS_JWT_SECRET", type: "s", required: false, sample: "abc1234", default: "" }
 - { name: "TICKETS_PUBLIC_API_URL", alias: "TICKETS_PUBLIC_API_URL", type: "s", required: false, sample: "https://api.centermcp.com", default: "" }
 - { name: "TICKETS_DEFAULT_CURRENCY", alias: "TICKETS_DEFAULT_CURRENCY", type: "s", required: false, sample: "THB", default: "" }
+- { name: "TICKETS_EMAIL_FROM", alias: "TICKETS_EMAIL_FROM", type: "s", required: false, sample: "noreply@centermcp.com", default: "" }
+- { name: "TICKETS_PLATFORM_BILLING_NAME", alias: "TICKETS_PLATFORM_BILLING_NAME", type: "s", required: false, sample: "Center Event", default: "" }
+- { name: "TICKETS_PUBLIC_FRONTEND_URL", alias: "TICKETS_PUBLIC_FRONTEND_URL", type: "s", required: false, sample: "https://centermcp.com", default: "" }
