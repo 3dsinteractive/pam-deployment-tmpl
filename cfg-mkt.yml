@@ -245,6 +245,7 @@ configs:
 - { name: "PAM_ENABLE_ADMIN_BUSINESS_UNIT_ALIASES", type: "b", required: false, sample: false, default: false }
 - { name: "PAM_ENABLE_AI_FALLBACK_REPLY", type: "b", required: false, sample: false, default: false }
 - { name: "PAM_ENABLE_AI_FALLBACK_REPLY_AUTO", type: "b", required: false, sample: false, default: false }
+- { name: "PAM_CHATCENTER_CURSOR_SIGNING_SECRET", type: "s", required: false, sample: "", default: "", is_from_vault: true }
 - { name: "PAM_FALLBACK_FEEDBACK_HMAC_SECRET", type: "s", required: false, sample: "", default: "", is_from_vault: true }
 - { name: "PAM_AI_FALLBACK_AUTO_SAFETY_MIN_VERSION", type: "n", required: false, sample: 1, default: 1 }
 - { name: "PAM4_CHAT_EXPENSIVE_SEARCH_MAX_CONCURRENCY", type: "n", required: false, sample: 4, default: 4 }
