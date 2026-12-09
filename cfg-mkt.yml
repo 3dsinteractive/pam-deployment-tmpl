@@ -245,5 +245,24 @@ configs:
 - { name: "PAM_ENABLE_ADMIN_BUSINESS_UNIT_ALIASES", type: "b", required: false, sample: false, default: false }
 - { name: "PAM_ENABLE_AI_FALLBACK_REPLY", type: "b", required: false, sample: false, default: false }
 - { name: "PAM_ENABLE_AI_FALLBACK_REPLY_AUTO", type: "b", required: false, sample: false, default: false }
+- { name: "PAM_FALLBACK_FEEDBACK_HMAC_SECRET", type: "s", required: false, sample: "", default: "", is_from_vault: true }
+- { name: "PAM_AI_FALLBACK_AUTO_SAFETY_MIN_VERSION", type: "n", required: false, sample: 1, default: 1 }
+- { name: "PAM4_CHAT_EXPENSIVE_SEARCH_MAX_CONCURRENCY", type: "n", required: false, sample: 4, default: 4 }
+- { name: "PAM4_CHAT_EXPENSIVE_SEARCH_CLUSTER_MAX_CONCURRENCY", type: "n", required: false, sample: 6, default: 6 }
+- { name: "PAM_CHAT_AI_ATTENTION_MODE", type: "s", required: false, sample: "off", default: "off" }
+- { name: "OPENROUTER_API_KEY", type: "s", required: false, sample: "", default: "", is_from_vault: true }
+- { name: "PAM_CHAT_AI_DECISION_MODEL", type: "s", required: false, sample: "typesafe/jev-1.14", default: "typesafe/jev-1.14" }
+- { name: "PAM_CHAT_AI_DECISION_BASE_URL", type: "s", required: false, sample: "", default: "" }
+- { name: "PAM_CHAT_AI_REDACT", type: "s", required: false, sample: "phone,email,card,national_id,account", default: "phone,email,card,national_id,account" }
+- { name: "PAM_CHAT_AI_MAX_CONCURRENCY", type: "n", required: false, sample: 4, default: 4 }
+- { name: "PAM_CHAT_AI_TENANT_DAILY_REQUESTS", type: "n", required: false, sample: 20000, default: 20000 }
+- { name: "PAM_CHAT_AI_DECISION_DAILY_REQUESTS", type: "n", required: false, sample: 0, default: 0 }
+- { name: "PAM_CHAT_AI_BUILTIN_SIGNALS_ENABLED", type: "b", required: false, sample: false, default: false }
+- { name: "PAM_CHAT_AI_PROVIDER_PROFILES", type: "s", required: false, sample: "", default: "" }
+- { name: "PAM_CHAT_AI_REQUEST_TIMEOUT_SECONDS", type: "n", required: false, sample: 15, default: 15 }
+- { name: "PAM_CHAT_AI_REQUIRE_ZDR", type: "b", required: false, sample: true, default: true }
+- { name: "PAM_CHAT_AI_LOG_CONTENT", type: "b", required: false, sample: false, default: false }
+- { name: "PAM_CHAT_AI_AUTOMATION_TENANTS", type: "s", required: false, sample: "", default: "" }
+- { name: "PAM_CHAT_AI_CRITERIA_ALLOW_PRIVATE_NETWORK", type: "b", required: false, sample: false, default: false }
 - { name: "PAM_CHATCENTER_FALLBACK_REPLY_ALLOW_PRIVATE_NETWORKS", type: "b", required: false, sample: false, default: false }
 
