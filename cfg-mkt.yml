@@ -267,3 +267,26 @@ configs:
 - { name: "PAM_CHAT_AI_CRITERIA_ALLOW_PRIVATE_NETWORK", type: "b", required: false, sample: false, default: false }
 - { name: "PAM_CHATCENTER_FALLBACK_REPLY_ALLOW_PRIVATE_NETWORKS", type: "b", required: false, sample: false, default: false }
 
+# ChatCenter tenant runtime. No default on purpose: an unset key must not render into the other cfg-mkt images.
+- { name: "PAM_CHATCENTER_TENANT_RUNTIME", type: "b", required: false, sample: "true" }
+- { name: "PAM_CHATCENTER_CONTROL_PLANE_ONLY", type: "b", required: false, sample: "false" }
+- { name: "PAM_CHATCENTER_CUTOVER_MODE", type: "b", required: false, sample: "false" }
+- { name: "PAM_CHATCENTER_CUTOVER_ADOPTER_REF", type: "s", required: false, sample: "" }
+- { name: "PAM_CHATCENTER_JWT_SECRET", type: "s", required: false, sample: "SECRET", is_from_vault: true }
+- { name: "CHATCENTER_PLATFORM_BOOTSTRAP_TOKEN_SHA256", type: "s", required: false, sample: "", is_from_vault: true }
+- { name: "PAM_CENTRAL_POOL_DEPLOYMENTS", type: "s", required: false, sample: "[]" }
+- { name: "PAM_CENTRAL_WEBHOOK_PUBLIC_BASE_URL", type: "s", required: false, sample: "" }
+- { name: "PAM_CENTRAL_INTEGRATION_MAIN_TOPIC", type: "s", required: false, sample: "chatcenter-central-main" }
+- { name: "PAM_CENTRAL_INTEGRATION_BACKUP_TOPIC", type: "s", required: false, sample: "chatcenter-central-backup" }
+- { name: "PAM_CENTRAL_INTEGRATION_BACKUP_ENABLED", type: "b", required: false, sample: "true" }
+- { name: "PAM_TENANT_JOB_MAX_CONSUMERS", type: "n", required: false, sample: "256" }
+- { name: "PAM_CHATCENTER_SOCKET_COOKIE_PATH", type: "s", required: false, sample: "/chatcenter/" }
+- { name: "PAM4_POOL_RETENTION_AUTO_DELETE", type: "b", required: false, sample: "false" }
+- { name: "PAM4_POOL_RETENTION_MESSAGES", type: "s", required: false, sample: "720h" }
+- { name: "PAM4_POOL_RETENTION_FILES", type: "s", required: false, sample: "168h" }
+- { name: "PAM4_POOL_RETENTION_REPORT_ARTIFACTS", type: "s", required: false, sample: "2160h" }
+- { name: "PAM4_POOL_RETENTION_SOFT_DELETE_HOLD", type: "s", required: false, sample: "168h" }
+- { name: "PAM4_POOL_PURGE_ARMED", type: "b", required: false, sample: "false" }
+- { name: "PAM4_POOL_QUOTA_RATE_PER_SECOND", type: "n", required: false, sample: "50" }
+- { name: "PAM4_POOL_QUOTA_RATE_BURST", type: "n", required: false, sample: "100" }
+- { name: "PAM4_POOL_QUOTA_CONCURRENCY", type: "n", required: false, sample: "20" }
