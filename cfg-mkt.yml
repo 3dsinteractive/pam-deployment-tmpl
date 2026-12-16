@@ -183,6 +183,7 @@ configs:
 - { name: "PAM_CHATCENTER_DEPLOYMENT_REF", type: "s", required: false, sample: "", default: "" }
 - { name: "PAM_CENTRAL_CONTROL_API_ENDPOINT", type: "s", required: false, sample: "", default: "" }
 - { name: "PAM_CENTRAL_CONTROL_KEY", type: "s", required: false, sample: "", default: "" }
+- { name: "PAM_CENTRAL_ADMIN_SERVICE_KEY", type: "s", required: false, sample: "", default: "" }
 - { name: "PAM_CHAT_DEFAULT_CHANNEL_PREFER_ONLINE", type: "b", required: false, sample: false, default: true }
 - { name: "PAM_CHATCENTER_STORE_FACEBOOK_RAW_EVENT", type: "b", required: false, sample: false, default: false }
 - { name: "PAM_CHATCENTER_SPEECH_TO_TEXT_ENABLED", type: "b", required: false, sample: true, default: true }
