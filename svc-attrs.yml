@@ -43,6 +43,20 @@ attrs:
 - { name: "kafkaSocketRequestMaxBytes", alias: "kafkaSocketRequestMaxBytes", doublequote: true, replace: true }
 - { name: "kafkaMaxMessageBytes", alias: "kafkaMaxMessageBytes", doublequote: true, replace: true }
 - { name: "kafkaHeapOpts", alias: "kafkaHeapOpts", doublequote: true, replace: true }
+# Use in kfk4 and kraft (shared cluster identity and controller quorum)
+- { name: "kafkaClusterID", alias: "kafkaClusterID", doublequote: true, replace: true }
+- { name: "kafkaControllerQuorumVoters", alias: "kafkaControllerQuorumVoters", doublequote: true, replace: true }
+# Use in kfk4 (also uses the shared Kafka settings above)
+- { name: "kafkaNodeID", alias: "kafkaNodeID", doublequote: true, replace: true }
+- { name: "kafkaDefaultReplicationFactor", alias: "kafkaDefaultReplicationFactor", doublequote: true, replace: true }
+- { name: "kafkaMinInSyncReplicas", alias: "kafkaMinInSyncReplicas", doublequote: true, replace: true }
+- { name: "kafkaOffsetsTopicReplicationFactor", alias: "kafkaOffsetsTopicReplicationFactor", doublequote: true, replace: true }
+- { name: "kafkaTransactionStateLogReplicationFactor", alias: "kafkaTransactionStateLogReplicationFactor", doublequote: true, replace: true }
+- { name: "kafkaTransactionStateLogMinISR", alias: "kafkaTransactionStateLogMinISR", doublequote: true, replace: true }
+- { name: "kafkaSocketSendBufferBytes", alias: "kafkaSocketSendBufferBytes", doublequote: true, replace: true }
+# Use in kraft
+- { name: "kraftNodeID", alias: "kraftNodeID", doublequote: true, replace: true }
+- { name: "kraftHeapOpts", alias: "kraftHeapOpts", doublequote: true, replace: true }
 # Use in kibana
 - { name: "kibanaElsUrl", alias: "kibanaElsUrl", doublequote: true, replace: true }
 # Use in migrate and seeder

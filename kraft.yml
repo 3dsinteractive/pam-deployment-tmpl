@@ -1,0 +1,145 @@
+# Render one copy per controller, with a unique <name>, node ID and pvc-<name>.
+# Keep replicas at 1: each process must have its own stable identity and volume.
+# Build/push the image from kraft/ using docker-build.sh 4.4.0-security-26112026.
+# Use the SAME <kafkaClusterID> and <kafkaControllerQuorumVoters> in both templates.
+# Generate the cluster ID ONCE using the broker image:
+#   docker run --rm --entrypoint /opt/kafka/bin/kafka-storage.sh \
+#     3dsinteractive/kafka:4.4.0-security-25112026 random-uuid
+# Retain the cluster ID, node IDs and PVCs across restarts.
+# Voters: comma-separated controller IDs and stable Service DNS names, e.g.
+#   1001@kraft-1.<namespace>.svc.cluster.local:9093,1002@kraft-2.<namespace>.svc.cluster.local:9093,1003@kraft-3.<namespace>.svc.cluster.local:9093
+# Broker and controller node IDs must be unique across the entire cluster.
+# Provision a NEW pvc-<name> per node using the existing PV/PVC templates.
+# Do not reuse populated Kafka 2 / ZooKeeper volumes; this is not a data migration.
+# Listeners use cluster-internal PLAINTEXT, matching kfk.yml's connectivity.
+# Render all controllers and apply kraft.yml before starting the brokers.
+# Use an odd controller count (normally 3 for availability); one is for non-HA use.
+# Every controller must appear in the static voter list with its own Service DNS.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: <name>
+  namespace: <namespace>
+  labels:
+    name: <name>
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      name: <name>
+  template:
+    metadata:
+      labels:
+        name: <name>
+    spec:
+      nodeSelector:
+        env: c1
+        db: <nodeLabel>
+        kubernetes.io/arch: amd64
+      priorityClassName: class-storage
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+      initContainers:
+        - name: init-dir
+          image: busybox:1.37
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
+          command:
+            - /bin/sh
+            - -ec
+            - |
+              mkdir -p /var/lib/kafka/data/logs /var/lib/kafka/data/metadata
+              chown 1000:1000 /var/lib/kafka/data /var/lib/kafka/data/logs /var/lib/kafka/data/metadata
+          volumeMounts:
+            - name: vol-data
+              mountPath: /var/lib/kafka/data
+      containers:
+        - name: <name>
+          image: 3dsinteractive/kraft:4.4.0-security-26112026
+          imagePullPolicy: Always
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+          env:
+            - name: CLUSTER_ID
+              value: "<kafkaClusterID>"
+            - name: KAFKA_NODE_ID
+              value: "<kraftNodeID>"
+            - name: KAFKA_PROCESS_ROLES
+              value: "controller"
+            - name: KAFKA_CONTROLLER_QUORUM_VOTERS
+              value: "<kafkaControllerQuorumVoters>"
+            - name: KAFKA_CONTROLLER_LISTENER_NAMES
+              value: "CONTROLLER"
+            - name: KAFKA_LISTENERS
+              value: "CONTROLLER://:9093"
+            - name: KAFKA_LISTENER_SECURITY_PROTOCOL_MAP
+              value: "INSIDE:PLAINTEXT,CONTROLLER:PLAINTEXT"
+            - name: KAFKA_INTER_BROKER_LISTENER_NAME
+              value: "INSIDE"
+            - name: KAFKA_LOG_DIRS
+              value: "/var/lib/kafka/data/logs"
+            # Metadata must be a sibling of logs, never nested inside it.
+            - name: KAFKA_METADATA_LOG_DIR
+              value: "/var/lib/kafka/data/metadata"
+            - name: KAFKA_HEAP_OPTS
+              value: "<kraftHeapOpts>"
+          resources:
+            requests:
+              memory: <minMem>
+              cpu: <minCpu>
+            limits:
+              memory: <maxMem>
+              cpu: <maxCpu>
+          startupProbe:
+            tcpSocket:
+              port: controller
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 60
+          livenessProbe:
+            tcpSocket:
+              port: controller
+            timeoutSeconds: 2
+            periodSeconds: 30
+            failureThreshold: 5
+          readinessProbe:
+            tcpSocket:
+              port: controller
+            timeoutSeconds: 2
+            periodSeconds: 10
+            failureThreshold: 3
+          ports:
+            - containerPort: 9093
+              name: controller
+          volumeMounts:
+            - mountPath: /var/lib/kafka/data
+              name: vol-data
+      volumes:
+        - name: vol-data
+          persistentVolumeClaim:
+            claimName: pvc-<name>
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: <name>
+  namespace: <namespace>
+  labels:
+    name: <name>
+spec:
+  selector:
+    name: <name>
+  ports:
+    - name: controller
+      port: 9093
+      targetPort: controller
+      protocol: TCP
+  clusterIP: None
+  # Allow quorum members to resolve one another before they become ready.
+  publishNotReadyAddresses: true

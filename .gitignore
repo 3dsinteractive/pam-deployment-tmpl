@@ -2,3 +2,5 @@
 .env
 *.pem
 *.tfstate*
+/kafka4/
+/kraft/
