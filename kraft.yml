@@ -67,13 +67,13 @@ spec:
             runAsGroup: 1000
           env:
             - name: CLUSTER_ID
-              value: "<kafkaClusterID>"
+              value: <kafkaClusterID>
             - name: KAFKA_NODE_ID
-              value: "<kraftNodeID>"
+              value: <kraftNodeID>
             - name: KAFKA_PROCESS_ROLES
               value: "controller"
             - name: KAFKA_CONTROLLER_QUORUM_VOTERS
-              value: "<kafkaControllerQuorumVoters>"
+              value: <kafkaControllerQuorumVoters>
             - name: KAFKA_CONTROLLER_LISTENER_NAMES
               value: "CONTROLLER"
             - name: KAFKA_LISTENERS
@@ -88,7 +88,7 @@ spec:
             - name: KAFKA_METADATA_LOG_DIR
               value: "/var/lib/kafka/data/metadata"
             - name: KAFKA_HEAP_OPTS
-              value: "<kraftHeapOpts>"
+              value: <kraftHeapOpts>
           resources:
             requests:
               memory: <minMem>

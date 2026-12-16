@@ -69,13 +69,13 @@ spec:
             runAsGroup: 1000
           env:
             - name: CLUSTER_ID
-              value: "<kafkaClusterID>"
+              value: <kafkaClusterID>
             - name: KAFKA_NODE_ID
-              value: "<kafkaNodeID>"
+              value: <kafkaNodeID>
             - name: KAFKA_PROCESS_ROLES
               value: "broker"
             - name: KAFKA_CONTROLLER_QUORUM_VOTERS
-              value: "<kafkaControllerQuorumVoters>"
+              value: <kafkaControllerQuorumVoters>
             - name: KAFKA_CONTROLLER_LISTENER_NAMES
               value: "CONTROLLER"
             - name: KAFKA_LISTENERS
@@ -92,33 +92,33 @@ spec:
             - name: KAFKA_METADATA_LOG_DIR
               value: "/var/lib/kafka/data/metadata"
             - name: KAFKA_HEAP_OPTS
-              value: "<kafkaHeapOpts>"
+              value: <kafkaHeapOpts>
             - name: KAFKA_AUTO_CREATE_TOPICS_ENABLE
               value: "false"
             - name: KAFKA_NUM_PARTITIONS
-              value: "<kafkaNumPartitions>"
+              value: <kafkaNumPartitions>
             - name: KAFKA_DEFAULT_REPLICATION_FACTOR
-              value: "<kafkaDefaultReplicationFactor>"
+              value: <kafkaDefaultReplicationFactor>
             - name: KAFKA_MIN_INSYNC_REPLICAS
-              value: "<kafkaMinInSyncReplicas>"
+              value: <kafkaMinInSyncReplicas>
             - name: KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR
-              value: "<kafkaOffsetsTopicReplicationFactor>"
+              value: <kafkaOffsetsTopicReplicationFactor>
             - name: KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR
-              value: "<kafkaTransactionStateLogReplicationFactor>"
+              value: <kafkaTransactionStateLogReplicationFactor>
             - name: KAFKA_TRANSACTION_STATE_LOG_MIN_ISR
-              value: "<kafkaTransactionStateLogMinISR>"
+              value: <kafkaTransactionStateLogMinISR>
             - name: KAFKA_NUM_NETWORK_THREADS
-              value: "<kafkaNumNetworkThreads>"
+              value: <kafkaNumNetworkThreads>
             - name: KAFKA_NUM_IO_THREADS
-              value: "<kafkaNumIOThreads>"
+              value: <kafkaNumIOThreads>
             - name: KAFKA_SOCKET_SEND_BUFFER_BYTES
-              value: "<kafkaSocketSendBufferBytes>"
+              value: <kafkaSocketSendBufferBytes>
             - name: KAFKA_SOCKET_RECEIVE_BUFFER_BYTES
-              value: "<kafkaSocketReceiveBufferBytes>"
+              value: <kafkaSocketReceiveBufferBytes>
             - name: KAFKA_SOCKET_REQUEST_MAX_BYTES
-              value: "<kafkaSocketRequestMaxBytes>"
+              value: <kafkaSocketRequestMaxBytes>
             - name: KAFKA_MESSAGE_MAX_BYTES
-              value: "<kafkaMaxMessageBytes>"
+              value: <kafkaMaxMessageBytes>
           resources:
             requests:
               memory: <minMem>
